@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Felixbrain</title>
+  <meta name="description" content="A personal home page for music, programming, mathematics, languages, art, journals, projects, and lifelong learning.">
+
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --panel: #fffdf9;
+      --text: #2e2a26;
+      --muted: #6f675f;
+      --accent: #6b4f3a;
+      --border: #d8cec2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Palatino Linotype", Palatino, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(920px, 90%);
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 46px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+
+    .tagline {
+      margin: 12px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .intro {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    .intro p {
+      margin: 0;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Felixbrain</h1>
+      <p class="tagline">
+        A personal space for curiosity, study, creativity, and lifelong learning.
+      </p>
+    </header>
+
+    <section class="intro">
+      <p>
+        Welcome. This site brings together the subjects and projects I continue to explore:
+        music, programming and coding, mathematics and calculus, art, languages, journals,
+        research, and other ideas worth developing and preserving.
+      </p>
+    </section>
+
+    <section class="projects">
+      <a class="card" href="https://felixbrain.github.io/my-violin-lessons/">
+        <h2>Music</h2>
+        <p>Violin lessons, practice journals, technique, listening, and other musical studies.</p>
+      </a>
+
+      <div class="card">
+        <h2>Programming & Coding</h2>
+        <p>HTML, GitHub, web projects, programming experiments, and technology studies.</p>
+      </div>
+
+      <div class="card">
+        <h2>Mathematics</h2>
+        <p>Calculus, problem solving, formulas, exercises, and mathematical study notes.</p>
+      </div>
+
+      <div class="card">
+        <h2>Languages</h2>
+        <p>Chinese, French, Spanish, and English — study notes, vocabulary, translation, and practice.</p>
+      </div>
+
+      <div class="card">
+        <h2>Art & Creativity</h2>
+        <p>Visual ideas, design, creative projects, and future explorations in art.</p>
+      </div>
+
+      <div class="card">
+        <h2>Journals & Projects</h2>
+        <p>Personal learning journals, research, notes, and projects that continue to grow over time.</p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Felixbrain
+    </footer>
+  </main>
+</body>
+</html>
