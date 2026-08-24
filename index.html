@@ -3,157 +3,376 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Felixbrain</title>
-  <meta name="description" content="A personal home page for music, programming, mathematics, languages, art, journals, projects, and lifelong learning.">
+  <title>Felix's Journal</title>
+  <meta name="description" content="A personal space for curiosity, study, creativity, music, mathematics, languages, art, programming, journals, and lifelong learning.">
 
   <style>
     :root {
-      --bg: #f3efe7;
-      --panel: #fffdf9;
-      --text: #2e2a26;
-      --muted: #6f675f;
-      --accent: #6b4f3a;
-      --border: #d8cec2;
+      --gold: #f3b332;
+      --gold-light: #f8c34f;
+      --gold-deep: #bd8423;
+      --charcoal: #24282c;
+      --shadow: #292d31;
+      --paper: #fffdf8;
+      --ink: #202327;
+      --muted: #56514a;
+      --symbol: rgba(113, 77, 26, 0.11);
     }
 
     * { box-sizing: border-box; }
 
+    html, body { min-height: 100%; }
+
     body {
       margin: 0;
-      font-family: "Palatino Linotype", Palatino, Georgia, serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      background: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12pt;
+      line-height: 1.45;
     }
+
+    .top-band,
+    .bottom-band {
+      background: var(--charcoal);
+    }
+
+    .top-band { height: 62px; }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+      min-height: 875px;
+      background:
+        radial-gradient(circle at 28% 20%, rgba(255,255,255,.08), transparent 31%),
+        radial-gradient(circle at 76% 66%, rgba(255,255,255,.045), transparent 34%),
+        linear-gradient(118deg, var(--gold-light), var(--gold) 50%, #efad2b);
+    }
+
+    /* Faint background marks: decorative only, like a watermark/mask. */
+    .texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      color: var(--symbol);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .mark {
+      position: absolute;
+      opacity: .9;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    .m1 { left: 3%;  top: 7%;  font-size: 72px; transform: rotate(-7deg); }
+    .m2 { left: 23%; top: 14%; font-size: 54px; font-style: italic; transform: rotate(3deg); }
+    .m3 { left: 6%;  top: 35%; font-size: 88px; transform: rotate(-8deg); }
+    .m4 { right: 4%; top: 25%; font-size: 58px; transform: rotate(5deg); }
+    .m5 { right: 8%; top: 49%; font-size: 48px; font-style: italic; transform: rotate(7deg); }
+    .m6 { left: 39%; bottom: 5%; font-size: 48px; font-style: italic; transform: rotate(4deg); }
+    .m7 { left: 37%; top: 77%; font-size: 62px; transform: rotate(-4deg); }
+    .m8 { right: 5%; bottom: 4%; font-size: 88px; transform: rotate(8deg); }
+    .m9  { left: 8%;  bottom: 3%; font-size: 52px; transform: rotate(-3deg); }
+    .m10 { left: 15%; top: 18%; font-size: 34px; transform: rotate(-12deg); }
+    .m11 { left: 31%; top: 5%;  font-size: 44px; transform: rotate(5deg); }
+    .m12 { left: 27%; top: 54%; font-size: 42px; transform: rotate(-5deg); }
+    .m13 { left: 14%; top: 69%; font-size: 58px; transform: rotate(8deg); }
+    .m14 { right: 22%; top: 5%; font-size: 42px; transform: rotate(-3deg); }
+    .m15 { right: 18%; top: 67%; font-size: 48px; transform: rotate(7deg); }
+    .m16 { right: 2%; top: 8%; font-size: 54px; transform: rotate(10deg); }
+    .m17 { left: 2%; top: 58%; font-size: 44px; transform: rotate(-9deg); }
+    .m18 { left: 32%; top: 30%; font-size: 34px; transform: rotate(4deg); }
+    .m19 { right: 7%; bottom: 22%; font-size: 42px; transform: rotate(-5deg); }
+    .m20 { left: 21%; bottom: 13%; font-size: 38px; font-style: italic; transform: rotate(5deg); }
+
+    /* Larger line-art watermarks for music and art. */
+    .watermark-art {
+      position: absolute;
+      fill: none;
+      stroke: rgba(113, 77, 26, 0.10);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .wm-violin-left  { width: 150px; left: 1%; top: 16%; transform: rotate(-10deg); }
+    .wm-violin-right { width: 175px; right: 0.5%; top: 43%; transform: rotate(8deg); }
+    .wm-flute        { width: 230px; left: 18%; top: 28%; transform: rotate(-14deg); }
+    .wm-palette      { width: 155px; left: 28%; bottom: 4%; transform: rotate(8deg); }
 
     .wrap {
-      width: min(920px, 90%);
+      position: relative;
+      z-index: 2;
+      width: min(1360px, 92%);
       margin: 0 auto;
-      padding: 64px 0;
+      min-height: 875px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 46px;
+    .identity {
+      position: absolute;
+      left: 3.5%;
+      top: 42%;
+      width: 37%;
+      max-width: 520px;
     }
 
-    h1 {
+    .identity h1 {
       margin: 0;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 500;
-      letter-spacing: 0.015em;
+      font-family: "Arial Black", Arial, Helvetica, sans-serif;
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -.025em;
     }
 
-    .tagline {
-      margin: 12px auto 0;
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 1.05rem;
+    .rule {
+      width: 76px;
+      height: 3px;
+      margin: 32px 0 25px;
+      background: var(--ink);
     }
 
-    .intro {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px;
-      margin-bottom: 30px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
-    }
-
-    .intro p {
+    .tagline,
+    .intro-text {
+      max-width: 500px;
       margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16pt;
+      font-weight: 600;
+      line-height: 1.5;
     }
+
+    .tagline { margin-bottom: 24px; }
 
     .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      position: absolute;
+      inset: 0;
     }
 
     .card {
-      display: block;
-      text-decoration: none;
+      position: absolute;
+      display: flex;
+      gap: 22px;
+      width: 300px;
+      min-height: 176px;
+      padding: 26px 28px;
+      background: var(--paper);
+      border: 1px solid rgba(36,40,44,.16);
       color: inherit;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      text-decoration: none;
+      box-shadow: 18px 18px 0 var(--shadow), 0 9px 18px rgba(45,31,11,.12);
+      transform-origin: 50% 50%;
+      transition: transform .18s ease, box-shadow .18s ease;
     }
 
+    .card:nth-child(1) { top: 62px;  left: 43%; transform: rotate(-1.2deg); }
+    .card:nth-child(2) { top: 72px;  right: 2.6%; transform: rotate(.9deg); }
+    .card:nth-child(3) { top: 315px; left: 47%; transform: rotate(-.8deg); }
+    .card:nth-child(4) { top: 350px; right: 2%; transform: rotate(-1.8deg); }
+    .card:nth-child(5) { top: 575px; left: 49%; transform: rotate(.8deg); }
+    .card:nth-child(6) { top: 610px; right: 0; transform: rotate(-.8deg); }
+
+    a.card:hover,
+    a.card:focus-visible {
+      transform: translate(-4px, -4px) rotate(0deg);
+      box-shadow: 22px 22px 0 var(--shadow), 0 12px 22px rgba(45,31,11,.14);
+      outline: none;
+    }
+
+    .icon {
+      flex: 0 0 48px;
+      width: 48px;
+      color: #ad7928;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 43px;
+      line-height: 1;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .card-body { min-width: 0; }
+
     .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-      color: var(--accent);
+      margin: 0 0 9px;
+      font-family: Baskerville, "Baskerville Old Face", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 18pt;
+      font-weight: 500;
+      line-height: 1.05;
     }
 
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.97rem;
+      font-size: 12pt;
+      line-height: 1.42;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 50px;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .bottom-band footer {
+      width: min(1360px, 92%);
+      margin: 0 auto;
+      padding: 25px 0 28px;
+      color: #e2b248;
+      font-size: 11pt;
+    }
+
+    @media (max-width: 1050px) {
+      .page, .wrap { min-height: 0; }
+      .page { padding: 54px 0 74px; }
+      .wrap { display: grid; grid-template-columns: 1fr; gap: 48px; }
+
+      .identity,
+      .projects,
+      .card {
+        position: relative;
+        inset: auto !important;
+      }
+
+      .identity {
+        width: min(620px, 94%);
+        margin: 0 auto;
+      }
+
+      .projects {
+        width: 94%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px 42px;
+      }
+
+      .card {
+        width: 100%;
+        min-height: 170px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .top-band { height: 38px; }
+      .page { padding-top: 42px; }
+      .projects { grid-template-columns: 1fr; }
+      .identity h1 { font-size: 38px; }
+      .card { transform: rotate(0deg) !important; }
+      .m2, .m5, .m7, .m8, .m11, .m13, .m15, .m18, .wm-flute, .wm-violin-right { display: none; }
     }
   </style>
 </head>
 
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Felixbrain</h1>
-      <p class="tagline">
-        A personal space for curiosity, study, creativity, and lifelong learning.
-      </p>
-    </header>
+  <div class="top-band"></div>
 
-    <section class="intro">
-      <p>
-        Welcome. This site brings together the subjects and projects I continue to explore:
-        music, programming and coding, mathematics and calculus, art, languages, journals,
-        research, and other ideas worth developing and preserving.
-      </p>
-    </section>
+  <main class="page">
+    <div class="texture" aria-hidden="true">
+      <span class="mark m1">♫ ♪</span>
+      <span class="mark m2">∫ f(x) dx</span>
+      <span class="mark m3">𝄞</span>
+      <span class="mark m4">你好</span>
+      <span class="mark m5">Hola</span>
+      <span class="mark m6">Hello</span>
+      <span class="mark m7">Σ</span>
+      <span class="mark m8">𝄢</span>
+      <span class="mark m9">π &nbsp; √ &nbsp; ∞</span>
+      <span class="mark m10">♪ ♫ ♩</span>
+      <span class="mark m11">E = mc²</span>
+      <span class="mark m12">音楽</span>
+      <span class="mark m13">∑ 1/n²</span>
+      <span class="mark m14">你好</span>
+      <span class="mark m15">∂ / ∂x</span>
+      <span class="mark m16">𝄞</span>
+      <span class="mark m17">♬</span>
+      <span class="mark m18">x² + y²</span>
+      <span class="mark m19">艺术</span>
+      <span class="mark m20">C&rsquo;est la vie</span>
 
-    <section class="projects">
-      <a class="card" href="https://felixbrain.github.io/my-violin-lessons/">
-        <h2>Music</h2>
-        <p>Violin lessons, practice journals, technique, listening, and other musical studies.</p>
-      </a>
+      <svg class="watermark-art wm-violin-left" viewBox="0 0 120 260" aria-hidden="true">
+        <path d="M60 8 C52 42 52 68 58 94 M58 94 C34 103 31 126 45 143 C23 160 27 194 52 204 C48 222 52 243 60 252 C68 243 72 222 68 204 C93 194 97 160 75 143 C89 126 86 103 62 94 M60 8 L60 252"/>
+        <path d="M47 116 C55 126 55 137 46 146 M73 116 C65 126 65 137 74 146 M48 184 C57 175 63 175 72 184"/>
+        <path d="M45 32 L75 32 M47 44 L73 44 M51 55 L69 55"/>
+      </svg>
 
-      <div class="card">
-        <h2>Programming & Coding</h2>
-        <p>HTML, GitHub, web projects, programming experiments, and technology studies.</p>
-      </div>
+      <svg class="watermark-art wm-violin-right" viewBox="0 0 120 260" aria-hidden="true">
+        <path d="M60 8 C52 42 52 68 58 94 M58 94 C34 103 31 126 45 143 C23 160 27 194 52 204 C48 222 52 243 60 252 C68 243 72 222 68 204 C93 194 97 160 75 143 C89 126 86 103 62 94 M60 8 L60 252"/>
+        <path d="M47 116 C55 126 55 137 46 146 M73 116 C65 126 65 137 74 146 M48 184 C57 175 63 175 72 184"/>
+        <path d="M45 32 L75 32 M47 44 L73 44 M51 55 L69 55"/>
+      </svg>
 
-      <div class="card">
-        <h2>Mathematics</h2>
-        <p>Calculus, problem solving, formulas, exercises, and mathematical study notes.</p>
-      </div>
+      <svg class="watermark-art wm-flute" viewBox="0 0 300 70" aria-hidden="true">
+        <path d="M10 42 L284 18 M22 34 L18 49 M278 12 L286 25"/>
+        <circle cx="72" cy="36" r="6"/><circle cx="106" cy="33" r="6"/>
+        <circle cx="140" cy="30" r="6"/><circle cx="174" cy="27" r="6"/>
+        <circle cx="208" cy="24" r="6"/><circle cx="242" cy="21" r="6"/>
+      </svg>
 
-      <div class="card">
-        <h2>Languages</h2>
-        <p>Chinese, French, Spanish, and English — study notes, vocabulary, translation, and practice.</p>
-      </div>
+      <svg class="watermark-art wm-palette" viewBox="0 0 180 150" aria-hidden="true">
+        <path d="M91 12 C39 9 10 43 16 82 C21 119 61 140 101 131 C121 126 123 109 109 101 C99 95 99 83 112 77 C132 67 153 71 163 55 C176 34 145 16 91 12 Z"/>
+        <circle cx="55" cy="48" r="8"/><circle cx="83" cy="35" r="8"/>
+        <circle cx="113" cy="39" r="8"/><circle cx="44" cy="76" r="8"/>
+        <path d="M116 132 L165 78 M126 139 L172 87"/>
+      </svg>
+    </div>
 
-      <div class="card">
-        <h2>Art & Creativity</h2>
-        <p>Visual ideas, design, creative projects, and future explorations in art.</p>
-      </div>
+    <div class="wrap">
+      <header class="identity">
+        <h1>Felix&rsquo;s Journal</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="tagline">A personal space for curiosity, study, creativity, and lifelong learning.</p>
+        <p class="intro-text">This site brings together the subjects and projects I continue to explore and develop.</p>
+      </header>
 
-      <div class="card">
-        <h2>Journals & Projects</h2>
-        <p>Personal learning journals, research, notes, and projects that continue to grow over time.</p>
-      </div>
-    </section>
+      <section class="projects" aria-label="Subjects and projects">
+        <a class="card" href="https://felixbrain.github.io/my-violin-lessons/">
+          <div class="icon" aria-hidden="true">♪</div>
+          <div class="card-body">
+            <h2>Music</h2>
+            <p>Violin lessons, practice journals, technique, listening, and other musical studies.</p>
+          </div>
+        </a>
 
-    <footer>
-      © 2026 Felixbrain
-    </footer>
+        <div class="card">
+          <div class="icon" aria-hidden="true">&lt;/&gt;</div>
+          <div class="card-body">
+            <h2>Programming &amp; Coding</h2>
+            <p>HTML, GitHub, web projects, programming experiments, and technology studies.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true">Σ</div>
+          <div class="card-body">
+            <h2>Mathematics</h2>
+            <p>Calculus, problem solving, formulas, exercises, and mathematical study notes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <div class="card-body">
+            <h2>Languages</h2>
+            <p>Chinese, French, Spanish, and English — study notes, vocabulary, translation, and practice.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true">✎</div>
+          <div class="card-body">
+            <h2>Art &amp; Creativity</h2>
+            <p>Visual ideas, design, creative projects, and future explorations in art.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true">▤</div>
+          <div class="card-body">
+            <h2>Journals &amp; Projects</h2>
+            <p>Personal learning journals, research, notes, and projects that continue to grow over time.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <div class="bottom-band">
+    <footer>© 2026 Felix&rsquo;s Journal</footer>
+  </div>
 </body>
 </html>
